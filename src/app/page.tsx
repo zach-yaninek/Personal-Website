@@ -15,7 +15,7 @@ import {
   shortAbstract,
 } from "@/lib/content";
 
-const featuredTitles = ["Senior Thesis", "ORFE Co-Author Network"];
+const featuredTitles = ["Synapse", "Senior Thesis"];
 
 export default function HomePage() {
   const featuredProjects = projects.filter((project) =>

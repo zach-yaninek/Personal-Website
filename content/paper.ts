@@ -20,7 +20,7 @@ export const paper = {
 export const shortAbstract =
   "I am a Master of Business Analytics candidate at MIT Sloan and a 2026 graduate of Princeton's Operations Research and Financial Engineering department. I work on turning clinical data into decisions people can act on.";
 
-export const coverTitle = "On Turning Data Into Decisions in Clinical Care";
+export const coverTitle = "Turning Data Into Decisions in Clinical Care";
 
 export const coverLines = [
   ["Zachary Yaninek"],

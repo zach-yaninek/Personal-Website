@@ -1,4 +1,5 @@
 export type Project = {
+  id?: string;
   title: string;
   category: string;
   description: string;
@@ -7,6 +8,22 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    title: "Synapse",
+    category: "Digital Health",
+    description:
+      "At Teleos Labs, I'm building a shared care record that helps families keep track of an aging parent's care and share updates during handoffs.",
+    href: "https://teleoslabs.ai/",
+    linkLabel: "read more →",
+  },
+  {
+    title: "Glucose Coach",
+    category: "Healthcare Analytics",
+    description:
+      "Built at MIT Sundai Hack 137, this research prototype estimates post-meal glucose responses from meal composition and explores how logged outcomes can personalize those estimates.",
+    href: "https://github.com/zach-yaninek/sundai-cgm",
+    linkLabel: "read more →",
+  },
   {
     title: "Healthcare Analytics Pipeline",
     category: "Data Science",
@@ -32,6 +49,7 @@ export const projects: Project[] = [
     linkLabel: "read more →",
   },
   {
+    id: "senior-thesis",
     title: "Senior Thesis",
     category: "Operations Research",
     description:

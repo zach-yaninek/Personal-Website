@@ -38,7 +38,7 @@ export const aboutSections: AboutSection[] = [
     number: "1.2",
     heading: "Interests",
     paragraphs: [
-      "My interests are healthcare analytics, data-driven optimization, and machine learning. My senior thesis is probably the best illustration of what I mean by all three, and I've described it in [Chapter 2](/projects).",
+      "My interests are healthcare analytics, data-driven optimization, and machine learning. My [senior thesis](/projects#senior-thesis) is probably the best illustration of what I mean by all three.",
       "On the technical side, I work mostly in Python, though I'm comfortable in Java and SQL as well. I use PyTorch for modeling, Gurobi for optimization, and pandas for nearly everything else.",
     ],
   },

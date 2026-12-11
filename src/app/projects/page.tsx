@@ -18,7 +18,7 @@ export default function ProjectsPage() {
       </header>
       <ul role="list" className="grid gap-4 md:grid-cols-2">
         {projects.map((project) => (
-          <li key={project.title}>
+          <li key={project.title} id={project.id}>
             <ProjectCard project={project} />
           </li>
         ))}
