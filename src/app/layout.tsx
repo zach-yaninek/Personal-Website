@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 
-import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/content";
 
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-inter",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -22,17 +14,29 @@ export const metadata: Metadata = {
   description: site.tagline,
 };
 
+export const viewport = {
+  themeColor: "#e9effb",
+  colorScheme: "light" as const,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="antialiased">
-        <SiteHeader />
-        <main className="min-h-[calc(100vh-8rem)]">{children}</main>
-        <SiteFooter />
+    <html lang="en">
+      <body>
+        <a href="#main-content" className="site-skip-link no-print">
+          Skip to content
+        </a>
+        <div className="site-frame">
+          <SiteHeader />
+          <main id="main-content" tabIndex={-1} className="site-main">
+            {children}
+          </main>
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );

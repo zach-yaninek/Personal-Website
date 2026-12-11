@@ -4,76 +4,69 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuIcon } from "lucide-react";
 
-import { site } from "@/lib/content";
-import { cn } from "@/lib/utils";
-import { BrandName } from "@/components/brand-name";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
+  SheetClose,
   SheetContent,
-  SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { site } from "@/lib/content";
+
+const navigation = site.nav.filter((item) => item.href !== "/");
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const isActive = (href: string) =>
-    href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+
+  function navigationLinks(closeMenu: boolean) {
+    return navigation.map(({ href, label }) => {
+      const active = pathname === href || pathname.startsWith(`${href}/`);
+      const link = (
+        <Link
+          key={href}
+          href={href}
+          aria-current={active ? "page" : undefined}
+          className="flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-muted hover:bg-background hover:text-foreground aria-[current=page]:bg-selected aria-[current=page]:text-foreground"
+        >
+          {label}
+        </Link>
+      );
+
+      return closeMenu ? (
+        <SheetClose key={href} asChild>{link}</SheetClose>
+      ) : link;
+    });
+  }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-        <BrandName size="sm" />
+    <header className="no-print sticky top-0 z-40 mt-4 flex items-center justify-between gap-3 rounded-panel border border-border bg-card px-3 py-2 md:px-5">
+      <Link
+        href="/"
+        aria-current={pathname === "/" ? "page" : undefined}
+        className="inline-flex min-h-11 items-center rounded-control px-1 text-lg font-extrabold tracking-[-0.045em] text-foreground hover:text-accent sm:text-xl"
+      >
+        {site.fullName}
+      </Link>
 
-        <nav className="hidden items-center gap-6 md:flex">
-          {site.nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "text-sm font-medium transition-colors hover:text-accent",
-                isActive(item.href)
-                  ? "text-accent"
-                  : "text-muted",
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+      <nav aria-label="Primary" className="hidden items-center gap-0.5 md:flex">
+        {navigationLinks(false)}
+      </nav>
 
-        <Sheet>
-          <SheetTrigger asChild className="md:hidden">
-            <Button variant="outline" size="icon" aria-label="Open menu">
-              <MenuIcon className="h-5 w-5" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right">
-            <SheetHeader>
-              <SheetTitle>
-                <BrandName asLink={false} size="sm" />
-              </SheetTitle>
-            </SheetHeader>
-            <nav className="mt-6 flex flex-col gap-4">
-              {site.nav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "text-base font-medium transition-colors hover:text-accent",
-                    isActive(item.href)
-                      ? "text-accent"
-                      : "text-foreground",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </SheetContent>
-        </Sheet>
-      </div>
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button variant="outline" size="sm" className="md:hidden">
+            <MenuIcon className="size-4" aria-hidden="true" />
+            Menu
+          </Button>
+        </SheetTrigger>
+        <SheetContent side="right" aria-describedby={undefined}>
+          <SheetTitle>Navigation</SheetTitle>
+          <nav aria-label="Primary" className="grid gap-1">
+            {navigationLinks(true)}
+          </nav>
+        </SheetContent>
+      </Sheet>
     </header>
   );
 }

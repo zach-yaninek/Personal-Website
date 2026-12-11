@@ -1,51 +1,60 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
-import { aboutSections, site } from "@/lib/content";
+import { Prose } from "@/components/paper/prose";
+import { aboutChapter, aboutSections } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
 };
 
 export default function AboutPage() {
+  const { plate } = aboutChapter;
+
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16">
-      <div className="mb-10 flex flex-col items-center gap-8 sm:flex-row sm:items-start">
-        <div className="rounded-full border-2 border-accent p-1 glow-accent shrink-0 sm:order-2">
+    <article className="reading-width">
+      <header className="page-heading">
+        <h1>{aboutChapter.title}</h1>
+      </header>
+
+      <div className="site-panel p-5 sm:p-8">
+        <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_10rem] sm:gap-6">
+          <div className="body-prose">
+            {aboutChapter.opening.map((paragraph) => (
+              <p key={paragraph}>
+                <Prose text={paragraph} />
+              </p>
+            ))}
+          </div>
           <Image
-            src="/images/Zach_Photo.png"
-            alt={site.fullName}
+            src={plate.src}
+            alt={plate.alt}
             width={160}
             height={160}
-            className="rounded-full bg-card"
+            sizes="160px"
+            className="rounded-control border border-border"
           />
         </div>
-        <div className="sm:order-1">
-          <h1 className="text-3xl font-medium tracking-wide">
-            <span className="text-foreground">{site.name} </span>
-            <span className="text-accent">{site.nameAccent}</span>
-          </h1>
-          <p className="mt-4 text-muted leading-relaxed">{site.bio}</p>
-        </div>
-      </div>
 
-      <div className="space-y-10">
         {aboutSections.map((section) => (
-          <section key={section.heading}>
-            <h2 className="mb-4 text-xl font-medium text-accent">
+          <section
+            key={section.number}
+            id={section.number}
+            className="mt-6 border-t border-border pt-6"
+          >
+            <h2 className="mb-3 text-xl leading-tight font-bold">
               {section.heading}
             </h2>
-            <ul className="space-y-2 text-muted leading-relaxed">
-              {section.items.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="text-accent">·</span>
-                  <span>{item}</span>
-                </li>
+            <div className="body-prose">
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>
+                  <Prose text={paragraph} />
+                </p>
               ))}
-            </ul>
+            </div>
           </section>
         ))}
       </div>
-    </div>
+    </article>
   );
 }

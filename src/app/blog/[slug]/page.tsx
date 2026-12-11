@@ -58,41 +58,39 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <article className="mx-auto max-w-3xl px-6 py-16">
+    <article className="reading-width">
       <Link
         href="/blog"
-        className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-accent"
+        className="text-link no-print mb-4 inline-flex items-center gap-2 text-sm font-semibold"
       >
-        <ArrowLeftIcon className="h-4 w-4" />
+        <ArrowLeftIcon className="size-4" aria-hidden="true" />
         Back to blog
       </Link>
 
-      <header className="mb-10 border-b border-border/60 pb-8">
-        <time
-          dateTime={post.date}
-          className="text-sm font-medium uppercase tracking-wide text-accent"
-        >
-          {formatBlogDate(post.date)}
-        </time>
-        <h1 className="mt-3 text-3xl font-medium tracking-wide text-foreground sm:text-4xl">
-          {post.title}
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted">
-          {post.excerpt}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {post.tags.map((tag) => (
-            <Badge key={tag} variant="secondary">
-              {tag}
-            </Badge>
+      <div className="site-panel p-5 sm:p-8">
+        <header className="page-heading border-b border-border pb-6">
+          <time
+            dateTime={post.date}
+            className="mb-2 block text-sm font-semibold text-accent"
+          >
+            {formatBlogDate(post.date)}
+          </time>
+          <h1>{post.title}</h1>
+          <p>{post.excerpt}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {post.tags.map((tag) => (
+              <Badge key={tag} variant="secondary">
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        </header>
+
+        <div className="body-prose">
+          {post.body.map((block) => (
+            <BlogParagraph key={block.text} text={block.text} />
           ))}
         </div>
-      </header>
-
-      <div className="space-y-6 text-lg leading-8 text-muted">
-        {post.body.map((block) => (
-          <BlogParagraph key={block.text} text={block.text} />
-        ))}
       </div>
     </article>
   );

@@ -35,10 +35,7 @@ function SheetOverlay({
   return (
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
-      className={cn(
-        "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm",
-        className,
-      )}
+      className={cn("fixed inset-0 z-50 bg-foreground/40", className)}
       {...props}
     />
   );
@@ -58,16 +55,16 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          "fixed z-50 flex flex-col gap-4 bg-background border border-border p-6 shadow-lg transition ease-in-out",
+          "fixed z-50 flex flex-col gap-4 overflow-y-auto rounded-panel border border-border bg-card px-5 pt-6 pb-5",
           side === "right" &&
-            "inset-y-0 right-0 h-full w-3/4 max-w-sm border-l data-[state=open]:animate-in data-[state=closed]:animate-out",
+            "inset-y-3 right-3 w-[calc(100%-1.5rem)] max-w-xs",
           className,
         )}
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="absolute top-4 right-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-accent/50">
-          <XIcon className="h-5 w-5" />
+        <SheetPrimitive.Close className="absolute top-3 right-3 grid size-11 place-items-center rounded-control text-muted hover:bg-selected hover:text-foreground">
+          <XIcon className="size-5" aria-hidden="true" />
           <span className="sr-only">Close</span>
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>
@@ -92,7 +89,7 @@ function SheetTitle({
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
-      className={cn("text-lg font-medium text-foreground", className)}
+      className={cn("pr-12 text-lg font-bold text-foreground", className)}
       {...props}
     />
   );

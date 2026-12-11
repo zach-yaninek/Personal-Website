@@ -1,37 +1,28 @@
 import Link from "next/link";
 
 import type { Project } from "@content/projects";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export function ProjectCard({ project }: { project: Project }) {
+  const { title, category, description, href, linkLabel } = project;
+
   return (
-    <Card>
-      <CardHeader>
-        <Badge>{project.category}</Badge>
-        <CardTitle className="mt-2">{project.title}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <CardDescription>{project.description}</CardDescription>
-        {project.href ? (
-          <Link
-            href={project.href}
-            className="text-sm font-medium text-accent hover:underline"
-          >
-            {project.linkLabel ?? "read more →"}
-          </Link>
-        ) : (
-          <span className="text-sm text-muted">
-            {project.linkLabel ?? ""}
-          </span>
-        )}
-      </CardContent>
+    <Card className="h-full items-start">
+      <Badge>{category}</Badge>
+      <h2 className="text-xl leading-tight font-bold">{title}</h2>
+      <p className="text-muted">{description}</p>
+      {href && href !== "#" ? (
+        <Link
+          href={href}
+          className="text-link mt-auto text-sm font-semibold"
+          aria-label={`Read more about ${title}`}
+        >
+          {linkLabel ?? "read more →"}
+        </Link>
+      ) : (
+        linkLabel && <p className="mt-auto text-sm text-muted">{linkLabel}</p>
+      )}
     </Card>
   );
 }

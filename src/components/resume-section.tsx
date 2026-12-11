@@ -1,5 +1,4 @@
 import type { ResumeSection } from "@content/resume";
-import { Separator } from "@/components/ui/separator";
 
 export function ResumeSectionList({
   sections,
@@ -7,39 +6,41 @@ export function ResumeSectionList({
   sections: ResumeSection[];
 }) {
   return (
-    <div className="space-y-12">
+    <div className="grid gap-4">
       {sections.map((section) => (
-        <section key={section.heading}>
-          <h2 className="mb-6 text-xl font-medium text-accent tracking-wide">
+        <section key={section.heading} className="site-panel p-5 sm:p-6">
+          <h2 className="mb-4 text-xl font-bold tracking-tight">
             {section.heading}
           </h2>
-          <div className="space-y-8">
+          <ul className="divide-y divide-border">
             {section.entries.map((entry, index) => (
-              <div key={`${entry.title}-${index}`}>
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h3 className="text-lg font-medium text-foreground">
-                    {entry.title}
-                  </h3>
+              <li
+                key={`${entry.title}-${index}`}
+                className="py-4 first:pt-0 last:pb-0"
+              >
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <h3 className="text-base font-bold">{entry.title}</h3>
                   {entry.period && (
-                    <span className="text-sm text-muted">{entry.period}</span>
+                    <span className="text-sm text-muted sm:shrink-0 sm:text-right">
+                      {entry.period}
+                    </span>
                   )}
                 </div>
                 {entry.subtitle && (
-                  <p className="text-sm text-accent/90">{entry.subtitle}</p>
+                  <p className="mt-1 text-sm font-semibold text-accent">
+                    {entry.subtitle}
+                  </p>
                 )}
                 {entry.details && (
-                  <ul className="mt-3 list-inside list-disc space-y-1 text-sm text-muted leading-relaxed">
+                  <ul className="mt-2 list-disc space-y-1 pl-5 leading-relaxed text-muted">
                     {entry.details.map((detail) => (
                       <li key={detail}>{detail}</li>
                     ))}
                   </ul>
                 )}
-                {index < section.entries.length - 1 && (
-                  <Separator className="mt-6" />
-                )}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       ))}
     </div>

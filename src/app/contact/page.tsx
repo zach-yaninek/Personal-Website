@@ -9,21 +9,23 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-xl px-6 py-16">
-      <h1 className="mb-4 text-3xl font-medium tracking-wide text-foreground">
-        Contact Me
-      </h1>
-      <p className="mb-10 text-muted leading-relaxed">
-        I&apos;m always happy to connect for research, collaboration, or just
-        to chat about any shared interests.
-      </p>
-      <ContactForm />
-      <p className="mt-8 text-sm text-muted">
-        <strong className="text-foreground">Email:</strong>{" "}
-        <a href={site.socials.email} className="text-accent hover:underline">
-          {site.email}
-        </a>
-      </p>
+    <div className="reading-width space-y-6">
+      <header className="page-heading">
+        <h1>Contact Me</h1>
+        <p>
+          I&apos;m always happy to connect for research, collaboration, or just
+          to chat about any shared interests.
+        </p>
+      </header>
+      <div className="site-panel p-5 sm:p-6">
+        <ContactForm />
+        <p className="mt-6 border-t border-border pt-4 text-sm text-muted">
+          <strong className="text-foreground">Email:</strong>{" "}
+          <a href={site.socials.email} className="text-link wrap-anywhere">
+            {site.email}
+          </a>
+        </p>
+      </div>
     </div>
   );
 }
