@@ -54,6 +54,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               {project.recognition}
             </div>
           )}
+          {project.repositoryUrl && (
+            <Link href={project.repositoryUrl} className="text-link mt-4 inline-block text-sm font-semibold">
+              View on GitHub
+            </Link>
+          )}
         </header>
 
         <div className="space-y-6">

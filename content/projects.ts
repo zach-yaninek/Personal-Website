@@ -6,6 +6,7 @@ export type Project = {
   recognition?: string;
   details?: { label: string; text: string }[];
   href?: string;
+  repositoryUrl?: string;
   linkLabel?: string;
 };
 
@@ -35,12 +36,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "hurricane-repair-crew-staging",
     title: "Hurricane Repair Crew Staging",
     category: "MIT Machine Learning",
     description:
-      "Combined hurricane forecasts and past outages to test where utilities should stage repair crews. Across 51 historical storms, quantile regression had about 1.5% lower average modeled dispatch loss than a rule based on wind and customer exposure. The confidence interval included zero.",
-    href: "https://github.com/zach-yaninek/mlopt-project",
+      "Combined hurricane forecasts and past outages to test where utilities should stage repair crews before a storm.",
+    href: "/projects/hurricane-repair-crew-staging",
+    repositoryUrl: "https://github.com/zach-yaninek/mlopt-project",
     linkLabel: "read more →",
+    details: [
+      {
+        label: "Methods",
+        text: "We matched National Hurricane Center advisories to EAGLE-I outage records. We compared how different forecasts allocated the same limited fleet across counties, with a higher penalty for unmet demand than for idle crews.",
+      },
+      {
+        label: "Findings",
+        text: "Across 51 historical storms from 2018 to 2025, a policy based on the 80th-percentile outage forecast had the lowest average modeled dispatch loss, about 1.5% below a rule that used forecast wind and customer counts. The paired 95% confidence interval included zero.",
+      },
+      {
+        label: "What this means for utilities",
+        text: "The estimated advantage was larger when leaving outage demand unmet carried a higher penalty. We recommended testing the policy on future storms.",
+      },
+    ],
   },
   {
     id: "a-primer-for-every-child",
