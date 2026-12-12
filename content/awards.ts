@@ -6,6 +6,12 @@ export type Award = {
 
 export const awards: Award[] = [
   {
+    title: "Analytics Lab Trophy",
+    date: "December 2026",
+    description:
+      "Team award for the best of 20 MIT Sloan Analytics Lab projects. We presented how service-ticket analysis could guide preventive maintenance and product design for automated hospital scrub dispensers.",
+  },
+  {
     title: "Phi Beta Kappa",
     date: "May 2026",
     description: "Top 10% of Princeton University's graduating class.",

@@ -3,11 +3,49 @@ export type Project = {
   title: string;
   category: string;
   description: string;
+  recognition?: string;
+  details?: { label: string; text: string }[];
   href?: string;
   linkLabel?: string;
 };
 
 export const projects: Project[] = [
+  {
+    id: "analytics-lab",
+    title: "Reducing Repeat Service Calls for Hospital Equipment",
+    category: "MIT Sloan Analytics Lab",
+    recognition: "Analytics Lab Trophy · Best of 20 projects",
+    description:
+      "Our team worked with IPA (Roper), a maker of automated scrub dispensers, to identify recurring service issues and help prioritize preventive maintenance.",
+    details: [
+      {
+        label: "Methods",
+        text: "Our team linked service tickets with machine event logs. I independently verified the data pipeline and built a reusable Python tool to compare ticket rates by machine model, age, and installation cohort.",
+      },
+      {
+        label: "Findings",
+        text: "Nearly one in four of the 6,600+ Salesforce service tickets was followed by another unplanned ticket on the same machine within 30 days. We also flagged touchscreen connectors for engineering review.",
+      },
+      {
+        label: "Business impact",
+        text: "We recommended using service history to prioritize preventive checks and guide product design reviews. The goal was to reduce repeat visits and keep dispensers available to hospital staff.",
+      },
+    ],
+  },
+  {
+    title: "Hurricane Repair Crew Staging",
+    category: "MIT Machine Learning",
+    description:
+      "We combined hurricane advisories with historical outage data to test where utilities should stage a limited fleet of repair crews. In a 51-storm backtest, quantile regression had the lowest average modeled allocation loss, about 1.5% below a rule based on forecast wind and customer exposure. The paired confidence interval included zero.",
+    href: "https://github.com/zach-yaninek/mlopt-project",
+    linkLabel: "read more →",
+  },
+  {
+    title: "A Primer for Every Child",
+    category: "MIT Optimization Methods",
+    description:
+      "We built a rolling-horizon mixed-integer program to allocate 20 minutes of daily arithmetic practice across skills while respecting prerequisites. Compared with a greedy scheduler, it raised a simulated score for mastery and 30-day retention by 4.81 percentage points under fitted learning and forgetting assumptions and by 0.25 points under simpler assumptions.",
+  },
   {
     title: "Synapse",
     category: "Digital Health",
