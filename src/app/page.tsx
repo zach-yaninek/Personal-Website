@@ -77,23 +77,24 @@ export default function HomePage() {
             Selected Work
           </h2>
           <ul className="mt-3 divide-y divide-border">
-            {featuredProjects.map(({ id, title, href, description, recognition }) => {
-              const projectHref = href ?? (id ? `/projects#${id}` : undefined);
-
-              return (
-                <li key={title} className="py-3 last:pb-0">
-                  <h3 className="font-bold">
-                    {projectHref ? (
-                      <Link href={projectHref} className="text-link">{title}</Link>
-                    ) : title}
-                  </h3>
-                  {recognition && (
-                    <p className="mt-1 text-sm font-bold text-accent">{recognition}</p>
-                  )}
-                  <p className="mt-1 text-sm text-muted">{description}</p>
-                </li>
-              );
-            })}
+            {featuredProjects.map(({ title, href, description, recognition, linkLabel }) => (
+              <li key={title} className="py-3 last:pb-0">
+                <h3 className="font-bold">{title}</h3>
+                {recognition && (
+                  <p className="mt-1 text-sm font-bold text-accent">{recognition}</p>
+                )}
+                <p className="mt-1 text-sm text-muted">{description}</p>
+                {href && href !== "#" && (
+                  <Link
+                    href={href}
+                    className="text-link mt-2 inline-block text-sm font-semibold"
+                    aria-label={`Read more about ${title}`}
+                  >
+                    {linkLabel ?? "read more →"}
+                  </Link>
+                )}
+              </li>
+            ))}
           </ul>
         </section>
 

@@ -17,6 +17,8 @@ export const projects: Project[] = [
     recognition: "Analytics Lab Trophy · Best of 20 projects",
     description:
       "Analyzed repeat service calls for IPA (Roper), which makes automated scrub dispensers for hospitals.",
+    href: "/projects/analytics-lab",
+    linkLabel: "read more →",
     details: [
       {
         label: "Methods",
@@ -41,10 +43,27 @@ export const projects: Project[] = [
     linkLabel: "read more →",
   },
   {
+    id: "a-primer-for-every-child",
     title: "A Primer for Every Child",
     category: "MIT Optimization Methods",
     description:
-      "Built a rolling-horizon mixed-integer program to plan 20 minutes of daily arithmetic practice while respecting skill prerequisites. In simulation, it improved a score for mastery and 30-day retention by 4.81 percentage points over greedy scheduling under a model fitted to learner data and by 0.25 points under simpler assumptions.",
+      "Built an optimization model to schedule 20 minutes of daily arithmetic practice around skill prerequisites.",
+    href: "/projects/a-primer-for-every-child",
+    linkLabel: "read more →",
+    details: [
+      {
+        label: "Methods",
+        text: "The mixed-integer linear program assigns exercises across skills over a rolling 10-session window, then replans after each session. We compared it with a greedy scheduler that chooses the available exercise with the highest estimated gain per minute.",
+      },
+      {
+        label: "Findings",
+        text: "We tested both approaches on the same 200 held-out learner profiles in each simulator. The planner improved a score that equally weights mastery during practice and retention after 30 days by 4.81 percentage points over greedy scheduling using fitted learning and forgetting curves. In the simpler simulator, where skills are learned in one step and retained indefinitely, the gain was 0.25 percentage points.",
+      },
+      {
+        label: "Proposed pilot",
+        text: "We proposed an eight-week pilot comparing the two approaches with equal practice time and a common pretest. The pilot would test whether the simulated gains carry over to a real assessment and whether the benefits differ by starting proficiency.",
+      },
+    ],
   },
   {
     title: "Synapse",
