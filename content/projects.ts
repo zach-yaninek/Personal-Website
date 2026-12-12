@@ -50,12 +50,12 @@ export const projects: Project[] = [
         text: "We matched National Hurricane Center advisories to EAGLE-I outage records. We compared how different forecasts allocated the same limited fleet across counties, with a higher penalty for unmet demand than for idle crews.",
       },
       {
-        label: "Findings",
-        text: "Across 51 historical storms from 2018 to 2025, a policy based on the 80th-percentile outage forecast had the lowest average modeled dispatch loss, about 1.5% below a rule that used forecast wind and customer counts. The paired 95% confidence interval included zero.",
+        label: "My contribution",
+        text: "I co-developed the outage forecasting and crew staging methods. I added the hurricane advisories and outage records to the project repository, helped define how we measured outages above normal levels, and compared crew plans across different shortage costs. I also selected the forecast-error plots and Hurricane Milton maps for the report.",
       },
       {
-        label: "What this means for utilities",
-        text: "The estimated advantage was larger when leaving outage demand unmet carried a higher penalty. We recommended testing the policy on future storms.",
+        label: "Results",
+        text: "Across 51 historical storms from 2018 to 2025, a policy based on the 80th-percentile outage forecast had the lowest average modeled dispatch loss, about 1.5% below a rule that used forecast wind and customer counts. The paired 95% confidence interval included zero. The estimated advantage was larger when leaving outage demand unmet carried a higher penalty. We recommended testing the policy on future storms.",
       },
     ],
   },
