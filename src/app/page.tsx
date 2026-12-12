@@ -24,7 +24,7 @@ export default function HomePage() {
   const featuredProjects = featuredTitles
     .map((title) => projects.find((project) => project.title === title))
     .filter((project) => project !== undefined);
-  const posts = getBlogPosts().slice(0, 2);
+  const posts = getBlogPosts().slice(0, 4);
   const portrait = aboutChapter.plate;
 
   return (
@@ -116,6 +116,7 @@ export default function HomePage() {
                 <time dateTime={post.date} className="mt-1 block text-sm text-muted">
                   {formatBlogDate(post.date)}
                 </time>
+                <p className="mt-1 text-sm text-muted">{post.excerpt}</p>
               </li>
             ))}
           </ul>
