@@ -6,7 +6,6 @@ import { CV_PDF_URL } from "@/components/document-downloads";
 import { Button } from "@/components/ui/button";
 import {
   aboutChapter,
-  acknowledgements,
   coverTitle,
   formatBlogDate,
   getBlogPosts,
@@ -15,12 +14,16 @@ import {
   shortAbstract,
 } from "@/lib/content";
 
-const featuredTitles = ["Synapse", "Senior Thesis"];
+const featuredTitles = [
+  "Synapse",
+  "Preventive Service for Scrub Dispensers",
+  "Senior Thesis",
+];
 
 export default function HomePage() {
-  const featuredProjects = projects.filter((project) =>
-    featuredTitles.includes(project.title),
-  );
+  const featuredProjects = featuredTitles
+    .map((title) => projects.find((project) => project.title === title))
+    .filter((project) => project !== undefined);
   const posts = getBlogPosts().slice(0, 2);
   const portrait = aboutChapter.plate;
 
@@ -68,20 +71,29 @@ export default function HomePage() {
         />
       </section>
 
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <section className="site-panel" aria-labelledby="selected-work">
           <h2 id="selected-work" className="text-2xl leading-tight font-bold tracking-tight">
             Selected Work
           </h2>
           <ul className="mt-3 divide-y divide-border">
-            {featuredProjects.map(({ title, href, description }) => (
-              <li key={title} className="py-3 last:pb-0">
-                <h3 className="font-bold">
-                  {href ? <a href={href} className="text-link">{title}</a> : title}
-                </h3>
-                <p className="mt-1 text-sm text-muted">{description}</p>
-              </li>
-            ))}
+            {featuredProjects.map(({ id, title, href, description, recognition }) => {
+              const projectHref = href ?? (id ? `/projects#${id}` : undefined);
+
+              return (
+                <li key={title} className="py-3 last:pb-0">
+                  <h3 className="font-bold">
+                    {projectHref ? (
+                      <Link href={projectHref} className="text-link">{title}</Link>
+                    ) : title}
+                  </h3>
+                  {recognition && (
+                    <p className="mt-1 text-sm font-bold text-accent">{recognition}</p>
+                  )}
+                  <p className="mt-1 text-sm text-muted">{description}</p>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
@@ -112,13 +124,6 @@ export default function HomePage() {
       <section className="site-panel" aria-labelledby="orfe-definition">
         <h2 id="orfe-definition" className="text-xl font-bold tracking-tight">What is ORFE?</h2>
         <p className="mt-2 max-w-[75ch] text-muted">{orfeDefinition.body}</p>
-      </section>
-
-      <section className="site-panel" aria-labelledby="acknowledgements">
-        <h2 id="acknowledgements" className="text-xl font-bold tracking-tight">
-          {acknowledgements.heading}
-        </h2>
-        <p className="mt-2 max-w-[75ch] text-muted">{acknowledgements.body}</p>
       </section>
     </div>
   );
