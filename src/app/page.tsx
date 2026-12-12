@@ -71,7 +71,7 @@ export default function HomePage() {
         />
       </section>
 
-      <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-stretch">
         <section className="site-panel" aria-labelledby="selected-work">
           <h2 id="selected-work" className="text-2xl leading-tight font-bold tracking-tight">
             Selected Work
